@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* marking the main color as red using the root variable */
+:root {
+    --main-color: red;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: black;
+}
+
+/* gray-heart */
+.gray-heart {
+    background-color: rgb(181, 176, 176);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    width: 100px;
+    top: 0;
+    position: relative;
+    transform: rotate(-45deg);
+    /* with the help of transform rotate we are changing the shape of the container the base of the container */
+}
+
+.gray-heart::before,
+.gray-heart::after {
+    content: "";
+    background-color: rgb(181, 176, 176);
+    border-radius: 50%;
+    /* border radius gives the upper shape of the heart */
+    height: 100px;
+    width: 100px;
+    position: absolute;
+}
+/* the grey-heart:before will make use of the border radius and make it come up on left only one side */
+.gray-heart::before {
+    top: -50px;
+    left: 0;
+}
+/* the grey-heart:after will make use of the border radius and make it come up on right only one side */
+.gray-heart::after {
+    top: 0;
+    left: 50px;
+}
+/* red-heart  similar to grey one but the color changes after adding js and visibility hidden before the click*/
+.red-heart
+{
+    background-color: var(--main-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    width: 100px;
+    position: absolute;
+    transform: rotate(-45deg);   
+     /* with the help of transform rotate we are changing the shape of the container the base of the container */
+    visibility: hidden;
+}
+.red-heart::before,
+.red-heart::after{
+    background-color: var(--main-color);
+    content: "";
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    position: absolute;
+}
+.red-heart::before {
+    top: -50px;
+    left: 0;
+}
+.red-heart::after {
+    top: 0;
+    left: 50px;
+}
+
+/* from here the animation starts that we use in js  after clicking the grey heart becomes red using the visiblity from hidden to visible*/
+.red-heart.animation
+{
+    animation: pop 0.9s linear ;
+    visibility: visible;
+}
+.red-heart.fill-color
+{
+    background-color: var(--main-color);
+}
+@keyframes pop {
+    100%
+    {
+        /* the tranform scale is set to anything Grows the heart bigger as the scale increases the heart size also grows */
+        transform: scale(2.9)
+        rotate(-45deg);
+        opacity: 0;
+    }
+
+    
+}
